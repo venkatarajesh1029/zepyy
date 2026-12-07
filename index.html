@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#5b21b6">
+  <title>Zepyy — Groceries in minutes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="announcement">⚡ Fresh groceries, everyday essentials — delivered to your doorstep</div>
+  <header class="header">
+    <a class="brand" href="#"><span class="brand-mark">z</span><span>zepyy<span class="brand-dot">.</span></span></a>
+    <button class="location" id="locationBtn"><span>📍</span><span><small>Delivering to</small><strong id="locationText">Your location</strong></span><span>⌄</span></button>
+    <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search for atta, milk, eggs and more..."><kbd>⌘ K</kbd></label>
+    <button class="account" id="accountBtn">👤 <span>Sign in</span></button>
+    <button class="cart-button" id="cartOpen">🛒 <span>Cart</span><b id="cartCount">0</b></button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow">YOUR DAILY SHOP, MADE EASY</span>
+        <h1>Good things.<br><em>Right on time.</em></h1>
+        <p>Fresh picks, pantry staples and little treats — all in one happy place.</p>
+        <button class="primary-btn" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Shop groceries <span>→</span></button>
+        <div class="hero-perks"><span>✓ Fresh picks</span><span>✓ Great prices</span><span>✓ Easy checkout</span></div>
+      </div>
+      <div class="hero-art">
+        <div class="hero-circle"></div>
+        <div class="hero-label">FRESH<br><b>EVERYDAY</b></div>
+        <div class="floating fruit">🍊</div><div class="floating veg">🥑</div><div class="floating milk">🥛</div>
+        <div class="hero-bag">🛍️</div>
+        <div class="hero-sticker">GOOD<br>MOOD<br>FOOD ✦</div>
+      </div>
+    </section>
+
+    <section class="benefits">
+      <div><span>🥬</span><p><b>Fresh daily</b><small>Picked with care</small></p></div>
+      <div><span>🏷️</span><p><b>Everyday value</b><small>Prices you'll love</small></p></div>
+      <div><span>🛵</span><p><b>Quick delivery</b><small>At your convenience</small></p></div>
+      <div><span>🔒</span><p><b>Safe checkout</b><small>Simple & secure demo</small></p></div>
+    </section>
+
+    <section class="category-section">
+      <div class="section-heading"><div><span class="eyebrow">A LITTLE BIT OF EVERYTHING</span><h2>Shop by category</h2></div><span class="muted">Find your everyday favourites</span></div>
+      <div class="categories" id="categories"></div>
+    </section>
+
+    <section class="products-section" id="products">
+      <div class="section-heading product-heading"><div><span class="eyebrow">THE GOOD STUFF</span><h2 id="productTitle">Popular near you</h2></div><div class="sort-wrap"><select id="sortSelect" aria-label="Sort products"><option value="featured">Featured</option><option value="low">Price: low to high</option><option value="high">Price: high to low</option></select></div></div>
+      <div class="active-filter" id="activeFilter"></div>
+      <div class="product-grid" id="productGrid"></div>
+    </section>
+
+    <section class="bottom-banner"><div><span class="eyebrow">MAKE ROOM FOR THE GOOD STUFF</span><h2>Your pantry called.<br>It's time for a refill.</h2><p>Everyday essentials, just a few clicks away.</p></div><div class="banner-art">🥦🍅🥕</div></section>
+  </main>
+
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">z</span><span>zepyy<span class="brand-dot">.</span></span></a><p>Good groceries. Good days.</p><small>© 2026 Zepyy. Demo grocery storefront — no real orders or payments are processed.</small></footer>
+
+  <div class="overlay" id="overlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="drawer-head"><div><span class="eyebrow">YOUR BASKET</span><h2>My cart <span id="drawerCount">(0)</span></h2></div><button class="icon-btn" id="cartClose">✕</button></div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="empty-cart" id="emptyCart"><div>🛍️</div><h3>Your cart is waiting</h3><p>Add a few everyday favourites to get started.</p><button class="primary-btn" id="continueShopping">Start shopping</button></div>
+    <div class="cart-summary" id="cartSummary"><div><span>Item total</span><b id="subtotal">₹0</b></div><div><span>Delivery fee</span><b id="delivery">₹25</b></div><div class="total"><span>To pay</span><b id="total">₹25</b></div><button class="checkout-btn" id="checkoutBtn">Continue to checkout <span>→</span></button><small>Demo checkout · No payment will be collected</small></div>
+  </aside>
+
+  <div class="modal" id="addressModal">
+    <div class="modal-card"><button class="icon-btn modal-close" data-close="addressModal">✕</button><span class="eyebrow">DELIVERY DETAILS</span><h2>Where should we deliver?</h2><p>Enter a delivery area to personalise your demo experience.</p><label class="field-label">Your area / address<input id="addressInput" placeholder="e.g. LB Nagar, Hyderabad"></label><button class="primary-btn full" id="saveAddress">Save address</button></div>
+  </div>
+  <div class="modal" id="checkoutModal">
+    <div class="modal-card"><button class="icon-btn modal-close" data-close="checkoutModal">✕</button><span class="eyebrow">ONE LAST THING</span><h2>Checkout</h2><p class="checkout-note">This is a front-end demo. It will create a sample order confirmation, not a real purchase.</p><label class="field-label">Name<input id="customerName" placeholder="Your name"></label><label class="field-label">Mobile number<input id="customerPhone" inputmode="numeric" maxlength="10" placeholder="10-digit mobile number"></label><label class="field-label">Delivery address<input id="checkoutAddress" placeholder="House no., street, area"></label><div class="payment-choice"><span>Payment method</span><b>Cash on delivery (demo)</b></div><button class="primary-btn full" id="placeOrder">Place demo order <span>→</span></button></div>
+  </div>
+  <div class="modal" id="successModal"><div class="modal-card success-card"><div class="success-icon">✓</div><span class="eyebrow">ORDER CONFIRMED</span><h2>You're all set!</h2><p id="successMessage">Your demo order has been placed.</p><button class="primary-btn full" id="doneBtn">Continue shopping</button></div></div>
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
